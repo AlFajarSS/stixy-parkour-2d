@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="64" height="48">
+  <!-- Bird Frame 2: Wings DOWN -->
+  <!-- Tail -->
+  <polygon points="50,24 62,20 58,30" fill="#1e3799" stroke="#0c2461" stroke-width="1.8"/>
+  <!-- Body -->
+  <ellipse cx="34" cy="24" rx="18" ry="10" fill="#4a69bd" stroke="#0c2461" stroke-width="2.2"/>
+  <!-- Belly -->
+  <ellipse cx="33" cy="27" rx="12" ry="6" fill="#82ccdd"/>
+  <!-- Head -->
+  <circle cx="18" cy="19" r="8" fill="#4a69bd" stroke="#0c2461" stroke-width="2"/>
+  <!-- Beak -->
+  <polygon points="10,18 2,21 11,23" fill="#f6b93b" stroke="#b71540" stroke-width="1.5"/>
+  <!-- Eye -->
+  <circle cx="16" cy="17" r="2.2" fill="#ffffff"/>
+  <circle cx="15.3" cy="17" r="1.1" fill="#000000"/>
+  <!-- Wing DOWN -->
+  <path d="M26 24 Q35 45 48 39 Q42 30 34 25 Z" fill="#1e3799" stroke="#0c2461" stroke-width="2"/>
+</svg>

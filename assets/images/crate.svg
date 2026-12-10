@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="woodBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d99b52"/>
+      <stop offset="100%" stop-color="#a86a28"/>
+    </linearGradient>
+    <linearGradient id="woodInner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4833b"/>
+      <stop offset="100%" stop-color="#8c5319"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer frame -->
+  <rect x="2" y="2" width="60" height="60" rx="5" fill="url(#woodBase)" stroke="#4a2c0f" stroke-width="3"/>
+  <!-- Inner recessed panel -->
+  <rect x="10" y="10" width="44" height="44" rx="2" fill="url(#woodInner)" stroke="#5c3612" stroke-width="2"/>
+  <!-- Wood plank lines -->
+  <line x1="10" y1="24" x2="54" y2="24" stroke="#6e4116" stroke-width="1.5"/>
+  <line x1="10" y1="39" x2="54" y2="39" stroke="#6e4116" stroke-width="1.5"/>
+  <!-- Diagonal brace -->
+  <polygon points="10,48 48,10 54,10 54,16 16,54 10,54" fill="#d99b52" stroke="#4a2c0f" stroke-width="1.8"/>
+  <!-- Corner iron brackets & rivets -->
+  <circle cx="7" cy="7" r="2.2" fill="#3a404a"/>
+  <circle cx="57" cy="7" r="2.2" fill="#3a404a"/>
+  <circle cx="7" cy="57" r="2.2" fill="#3a404a"/>
+  <circle cx="57" cy="57" r="2.2" fill="#3a404a"/>
+  <!-- Top highlight -->
+  <line x1="5" y1="5" x2="59" y2="5" stroke="#f0be7a" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+</svg>

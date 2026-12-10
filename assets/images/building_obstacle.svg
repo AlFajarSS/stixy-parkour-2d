@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96" width="88" height="96">
+  <defs>
+    <linearGradient id="bldgFacade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#607d8b"/>
+      <stop offset="100%" stop-color="#37474f"/>
+    </linearGradient>
+  </defs>
+  <!-- Main building body -->
+  <rect x="6" y="16" width="76" height="78" rx="3" fill="url(#bldgFacade)" stroke="#1c262b" stroke-width="3"/>
+  <!-- Roof overhang -->
+  <rect x="2" y="8" width="84" height="10" rx="2" fill="#e67e22" stroke="#1c262b" stroke-width="2.5"/>
+  <!-- Rooftop AC unit -->
+  <rect x="54" y="1" width="18" height="7" rx="1" fill="#95a5a6" stroke="#1c262b" stroke-width="1.8"/>
+  <!-- Windows row 1 -->
+  <rect x="15" y="26" width="22" height="18" rx="2" fill="#ffeaa7" stroke="#263238" stroke-width="2"/>
+  <rect x="51" y="26" width="22" height="18" rx="2" fill="#ffeaa7" stroke="#263238" stroke-width="2"/>
+  <line x1="26" y1="26" x2="26" y2="44" stroke="#263238" stroke-width="1.5"/>
+  <line x1="62" y1="26" x2="62" y2="44" stroke="#263238" stroke-width="1.5"/>
+  <!-- Windows row 2 + Door -->
+  <rect x="15" y="54" width="22" height="18" rx="2" fill="#81ecec" stroke="#263238" stroke-width="2"/>
+  <rect x="49" y="54" width="24" height="40" rx="2" fill="#455a64" stroke="#1c262b" stroke-width="2"/>
+  <circle cx="67" cy="75" r="2" fill="#f1c40f"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 210" width="64" height="210">
+  <defs>
+    <linearGradient id="laserBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#fecaca" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- Laser beams -->
+  <rect x="18" y="18" width="28" height="174" fill="url(#laserBeam)"/>
+  <line x1="25" y1="18" x2="25" y2="192" stroke="#ff2e63" stroke-width="4"/>
+  <line x1="39" y1="18" x2="39" y2="192" stroke="#ff2e63" stroke-width="4"/>
+  <line x1="32" y1="18" x2="32" y2="192" stroke="#ffffff" stroke-width="2.5"/>
+  <!-- Top & bottom emitters -->
+  <rect x="10" y="2" width="44" height="18" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="10" y="190" width="44" height="18" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="32" cy="11" r="4" fill="#ef4444"/>
+  <circle cx="32" cy="199" r="4" fill="#ef4444"/>
+  <!-- Warning label -->
+  <rect x="7" y="88" width="50" height="26" rx="5" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <text x="32" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#fda4af">⚡ SKILL</text>
+</svg>

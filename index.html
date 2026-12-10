@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STIXY Parkour 2D — Game 2D Offline</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & Papan Skor + Koin -->
+    <header class="hud-bar" aria-label="Papan Skor">
+      <div class="brand">
+        <span class="brand-badge">2D OFFLINE</span>
+        <h1 class="brand-title">STIXY PARKOUR 2D</h1>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-card score-card--coin">
+          <span class="score-label">KOIN</span>
+          <span class="score-value">🪙 <span id="hud-coins">0</span></span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="hud-score">0</span>
+        </div>
+        <div class="score-card score-card--high">
+          <span class="score-label">HIGH SCORE</span>
+          <span class="score-value" id="hud-highscore">0</span>
+        </div>
+        <div class="score-card score-card--mini">
+          <span class="score-label">RINTANGAN</span>
+          <span class="score-value" id="hud-cleared">0</span>
+        </div>
+        <div class="score-card score-card--mini">
+          <span class="score-label">KECEPATAN</span>
+          <span class="score-value" id="hud-speed">1.0x</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Suara (M)" aria-label="Toggle Suara">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Jeda (P)" aria-label="Jeda Game">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Area Layar Game & Menu -->
+    <main class="stage-wrapper">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+
+        <!-- 1. MENU AWAL SEBELUM MASUK KE GAME -->
+        <section id="overlay-mainmenu" class="overlay overlay--visible">
+          <div class="modal-card modal-card--wide">
+            <div class="menu-hero">
+              <div class="preview-box">
+                <canvas id="menu-preview-canvas" width="140" height="140"></canvas>
+                <span id="menu-equipped-text" class="preview-caption">Kaos Klasik • Tanpa Aura</span>
+              </div>
+              <div class="menu-intro">
+                <div class="modal-tag">STIXY PARKOUR 2D</div>
+                <h1>STIXY PARKOUR 2D</h1>
+                <p class="modal-desc">
+                  Berlari tanpa henti melewati kotak menumpuk, rantai gantung, gawang, tong sampah, tembok, bangunan, burung, bom, serta rintangan baja &amp; laser yang wajib dilewati dengan Skill!
+                </p>
+                <div class="menu-stats-row">
+                  <div class="mini-stat">🪙 <strong id="menu-coins">0</strong> <span>Koin</span></div>
+                  <div class="mini-stat">🏆 <strong id="menu-highscore">0</strong> <span>High Score</span></div>
+                  <div class="mini-stat">🏃 <strong id="menu-runs">0</strong> <span>Total Lari</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-actions-grid">
+              <button id="btn-play-game" class="primary-btn" type="button">▶ Mulai Lari</button>
+              <button id="btn-open-shop" class="gold-btn" type="button">🛒 Shop (Baju, Aura, Skill)</button>
+            </div>
+            <div class="menu-footer-link">
+              <button id="btn-open-guide" class="text-btn" type="button">📖 Lihat Panduan Kontrol &amp; Rintangan</button>
+              <span class="device-note">• Data Koin &amp; High Score tersimpan lokal per laptop</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SHOP DATABASE (BAJU, AURA, SKILL) -->
+        <section id="overlay-shop" class="overlay">
+          <div class="modal-card modal-card--xl">
+            <div class="modal-header-row">
+              <div>
+                <div class="modal-tag modal-tag--gold">DATABASE SHOP OFFLINE</div>
+                <h2>Toko Perlengkapan</h2>
+              </div>
+              <div class="shop-header-right">
+                <div class="coin-pill">🪙 <strong id="shop-coins">0</strong> Koin</div>
+                <button id="btn-shop-back" class="secondary-btn btn-sm" type="button">← Menu Utama</button>
+              </div>
+            </div>
+
+            <div class="shop-tabs">
+              <button class="shop-tab shop-tab--active" data-tab="outfits" type="button">👕 Baju</button>
+              <button class="shop-tab" data-tab="auras" type="button">✨ Aura</button>
+              <button class="shop-tab" data-tab="skills" type="button">⚡ Skill</button>
+            </div>
+
+            <div id="shop-toast" class="shop-toast" aria-live="polite"></div>
+            <div id="shop-grid" class="shop-grid"></div>
+          </div>
+        </section>
+
+        <!-- 3. PANDUAN KONTROL -->
+        <section id="overlay-guide" class="overlay">
+          <div class="modal-card modal-card--wide">
+            <div class="modal-header-row">
+              <h2>Panduan &amp; Kontrol</h2>
+              <button id="btn-guide-back" class="secondary-btn btn-sm" type="button">← Kembali</button>
+            </div>
+            <div class="controls-grid">
+              <div class="control-item"><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd><span>Lompat &amp; Double Jump (lewati kotak, tong sampah, tembok, bom)</span></div>
+              <div class="control-item"><kbd>↓</kbd> / <kbd>S</kbd><span>Slide (meluncur di bawah rantai gantung, gawang slide, burung tinggi)</span></div>
+              <div class="control-item"><kbd>Q</kbd> / <kbd>1</kbd><span>Skill Dash Penghancur (wajib untuk menembus Barikade Baja &amp; Laser)</span></div>
+              <div class="control-item"><kbd>E</kbd>/<kbd>F</kbd>/<kbd>C</kbd>/<kbd>V</kbd>/<kbd>X</kbd><span>Skill Shop: Perisai [E], Blast [F], Magnet [C], Slow-Mo [V], Hujan Koin [X]</span></div>
+            </div>
+            <p class="modal-desc" style="margin-bottom:12px">
+              Setiap koin bernilai <strong>+3 Koin</strong>. Koin, High Score, dan item Shop tersimpan terpisah untuk masing-masing laptop/perangkat.
+            </p>
+            <button id="btn-reset-data" class="secondary-btn btn-sm" type="button">🔄 Reset Koin &amp; High Score Perangkat Ini</button>
+          </div>
+        </section>
+
+        <!-- 4. PAUSE -->
+        <section id="overlay-pause" class="overlay">
+          <div class="modal-card modal-card--compact">
+            <h2>Permainan Dijeda</h2>
+            <p class="modal-desc">Ambil napas sebentar sebelum lanjut berlari.</p>
+            <div class="modal-buttons">
+              <button id="btn-resume" class="primary-btn" type="button">▶ Lanjutkan</button>
+              <button id="btn-restart-pause" class="secondary-btn" type="button">↻ Ulangi</button>
+              <button id="btn-menu-pause" class="secondary-btn" type="button">🏠 Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. GAME OVER -->
+        <section id="overlay-gameover" class="overlay">
+          <div class="modal-card">
+            <div id="gameover-badge" class="modal-tag modal-tag--danger">TERTABRAK!</div>
+            <h2 id="gameover-title">Game Over</h2>
+            <p id="gameover-reason" class="modal-desc">Kamu menabrak rintangan.</p>
+            <div class="result-stats result-stats--4">
+              <div class="result-box"><span>Score</span><strong id="final-score">0</strong></div>
+              <div class="result-box result-box--gold"><span>High Score</span><strong id="final-highscore">0</strong></div>
+              <div class="result-box"><span>Rintangan</span><strong id="final-cleared">0</strong></div>
+              <div class="result-box result-box--gold"><span>Koin</span><strong id="final-coins">+0</strong></div>
+            </div>
+            <div class="modal-buttons">
+              <button id="btn-restart" class="primary-btn" type="button">↻ Main Lagi (Space)</button>
+              <button id="btn-shop-gameover" class="gold-btn" type="button">🛒 Shop</button>
+              <button id="btn-menu" class="secondary-btn" type="button">🏠 Menu</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Kontrol Bawah: Slide, Bar Skill Aktif, Lompat -->
+    <footer id="touch-footer" class="touch-controls" aria-label="Kontrol & Skill">
+      <button id="touch-slide" class="touch-btn touch-btn--slide" type="button">
+        <span>⬇ SLIDE</span>
+        <small>S / Panah Bawah</small>
+      </button>
+
+      <div id="skill-bar" class="skill-bar" aria-label="Skill Aktif"></div>
+
+      <button id="touch-jump" class="touch-btn touch-btn--jump" type="button">
+        <span>⬆ LOMPAT</span>
+        <small>Space / 2x Lompat</small>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modular Vanilla JS Scripts (100% Offline compatible) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/database.js"></script>
+  <script defer src="js/assets.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/background.js"></script>
+  <script defer src="js/player.js"></script>
+  <script defer src="js/obstacles.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

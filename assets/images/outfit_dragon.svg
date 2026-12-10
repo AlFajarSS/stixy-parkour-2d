@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#450a0a" stroke="#f97316" stroke-width="2.5"/>
+  <path d="M20 15 L10 22 L15 32 L22 27 V49 H42 V27 L49 32 L54 22 L44 15 L36 19 C33.5 21 30.5 21 28 19 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Dragon horns / scales -->
+  <polygon points="24,25 32,33 40,25 32,29" fill="#facc15"/>
+  <polygon points="25,35 32,43 39,35 32,39" fill="#fb923c"/>
+  <circle cx="32" cy="23" r="3" fill="#fef08a"/>
+</svg>
