@@ -1,4 +1,4 @@
-# 🏃‍♂️ Stixy Parkour 2D
+# Stixy Parkour 2D
 
 🌐 **Pilih Bahasa / Select Language:** [🇮🇩 Bahasa Indonesia](#-bahasa-indonesia) | [🇬🇧 English](#-english)
 
